@@ -24,9 +24,40 @@ function Invoke-Native {
         [Parameter(ValueFromRemainingArguments=$true)][string[]]$Arguments
     )
 
-    & $FilePath @Arguments
-    if ($LASTEXITCODE -ne 0) {
-        throw "$FilePath $($Arguments -join ' ') failed with exit code $LASTEXITCODE."
+    # Windows PowerShell can turn native stderr into NativeCommandError records when
+    # ErrorActionPreference is Stop. Let the native process finish, then trust its
+    # actual exit code instead. This keeps normal Git/GitHub diagnostics visible.
+    $previousErrorActionPreference = $ErrorActionPreference
+    try {
+        $ErrorActionPreference = 'Continue'
+        & $FilePath @Arguments
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $previousErrorActionPreference
+    }
+
+    if ($exitCode -ne 0) {
+        throw "$FilePath $($Arguments -join ' ') failed with exit code $exitCode."
+    }
+}
+
+
+function Test-NativeSuccess {
+    param(
+        [Parameter(Mandatory=$true)][string]$FilePath,
+        [Parameter(ValueFromRemainingArguments=$true)][string[]]$Arguments
+    )
+
+    $stdout = [System.IO.Path]::GetTempFileName()
+    $stderr = [System.IO.Path]::GetTempFileName()
+    try {
+        $process = Start-Process -FilePath $FilePath -ArgumentList $Arguments -Wait -PassThru -NoNewWindow `
+            -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+        return ($process.ExitCode -eq 0)
+    }
+    finally {
+        Remove-Item $stdout,$stderr -Force -ErrorAction SilentlyContinue
     }
 }
 
@@ -82,8 +113,7 @@ Ensure-Command -Command 'git.exe' -WingetId 'Git.Git' -FriendlyName 'Git for Win
 Ensure-Command -Command 'gh.exe' -WingetId 'GitHub.cli' -FriendlyName 'GitHub CLI'
 
 Write-Step "Checking GitHub authentication"
-& gh.exe auth status *> $null
-if ($LASTEXITCODE -ne 0) {
+if (-not (Test-NativeSuccess gh.exe auth status)) {
     Write-Host "GitHub authentication is required." -ForegroundColor Yellow
     Write-Host "A browser sign-in may open. Complete the GitHub login, then return here." -ForegroundColor Yellow
     Invoke-Native gh.exe auth login --web --git-protocol https
@@ -119,24 +149,29 @@ if ($status) {
     throw "The repository has uncommitted changes. Publishing was stopped to avoid uploading an unintended working tree.`n$status"
 }
 
-& git.exe rev-parse --verify $ReleaseTag *> $null
-if ($LASTEXITCODE -ne 0) {
+if (-not (Test-NativeSuccess git.exe rev-parse --verify $ReleaseTag)) {
     throw "Required release tag '$ReleaseTag' is missing from the prepared repository."
 }
 
 Write-Step "Creating or connecting the GitHub repository"
-& gh.exe repo view $FullRepository --json nameWithOwner *> $null
-$RepoExists = ($LASTEXITCODE -eq 0)
+$RepoExists = Test-NativeSuccess gh.exe repo view $FullRepository --json nameWithOwner
 
 if (-not $RepoExists) {
-    Write-Host "Creating PUBLIC repository $FullRepository..." -ForegroundColor Yellow
-    Invoke-Native gh.exe repo create $FullRepository --public --source . --remote origin --description $RepositoryDescription
+    Write-Host "Repository does not exist yet. Creating PUBLIC repository $FullRepository..." -ForegroundColor Yellow
+    try {
+        Invoke-Native gh.exe repo create $FullRepository --public --source . --remote origin --description $RepositoryDescription
+    }
+    catch {
+        throw "GitHub could not create '$FullRepository'. Verify that '$AuthenticatedUser' is allowed to create repositories under '$Owner'. If you want the repository under the signed-in account instead, leave RepositoryOwner blank in PUBLISH-CONFIG.ps1. Details: $($_.Exception.Message)"
+    }
+
+    if (-not (Test-NativeSuccess gh.exe repo view $FullRepository --json nameWithOwner)) {
+        throw "GitHub reported that '$FullRepository' was created, but it could not be verified afterward."
+    }
 } else {
     Write-Host "Repository already exists; it will be updated." -ForegroundColor Yellow
 
-    $originExists = $false
-    & git.exe remote get-url origin *> $null
-    if ($LASTEXITCODE -eq 0) { $originExists = $true }
+    $originExists = Test-NativeSuccess git.exe remote get-url origin
 
     $TargetUrl = "https://github.com/$FullRepository.git"
     if ($originExists) {
@@ -155,8 +190,7 @@ if (-not $RepoExists) {
 Write-Step "Applying repository description and topics"
 Invoke-Native gh.exe repo edit $FullRepository --description $RepositoryDescription --enable-issues --delete-branch-on-merge
 foreach ($topic in $RepositoryTopics) {
-    & gh.exe repo edit $FullRepository --add-topic $topic *> $null
-    if ($LASTEXITCODE -ne 0) {
+    if (-not (Test-NativeSuccess gh.exe repo edit $FullRepository --add-topic $topic)) {
         Write-Warning "Could not add GitHub topic '$topic'. Publishing will continue."
     }
 }
@@ -169,8 +203,7 @@ $AssetPath = Join-Path $Root $ReleaseAsset
 $NotesPath = Join-Path $Root $ReleaseNotesFile
 
 Write-Step "Publishing GitHub release $ReleaseTag"
-& gh.exe release view $ReleaseTag --repo $FullRepository *> $null
-$ReleaseExists = ($LASTEXITCODE -eq 0)
+$ReleaseExists = Test-NativeSuccess gh.exe release view $ReleaseTag --repo $FullRepository
 
 if ($ReleaseExists) {
     Write-Host "Release already exists; updating its title, notes, and asset." -ForegroundColor Yellow
