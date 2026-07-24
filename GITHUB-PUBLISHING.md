@@ -1,45 +1,47 @@
 # GitHub publishing information
 
-## Recommended repository name
+## Automated publishing
 
-`Forrest-Steam-Server-Manager`
+This repository is packaged with an automated Windows publisher:
 
-## Recommended visibility
+```text
+AUTO-PUBLISH-TO-GITHUB.bat
+```
 
-Private while the application is still in active development. Change to public when licensing, signing, distribution, and support expectations are finalized.
+Double-click it from an extracted local copy. The publisher verifies the project, ensures GitHub CLI is available, requests GitHub authentication when necessary, creates or updates the repository as **public**, pushes `main` and `v0.5.4`, applies repository metadata, and publishes the release asset.
 
-## Repository description
+Publishing defaults can be changed in `PUBLISH-CONFIG.ps1`.
 
-Native Windows desktop manager for discovering, installing, updating, configuring, and monitoring SteamCMD dedicated game servers.
+## Repository
 
-## Suggested topics
+Name: `Forrest-Steam-Server-Manager`
+
+Visibility: **Public**
+
+Description:
+
+> Native Windows desktop manager for discovering, installing, updating, configuring, and monitoring SteamCMD dedicated game servers.
+
+Topics:
 
 `windows` `steamcmd` `steam` `game-server` `dedicated-server` `server-management` `wpf` `dotnet` `steamkit2` `windows-service` `sqlite`
 
-## Default branch
-
-`main`
+Default branch: `main`
 
 ## Current release
 
 Tag: `v0.5.4`
 
-Title: `Forrest Steam Server Manager v0.5.4 — Direct Steam Catalog Build Fix`
+Title: `Forrest Steam Server Manager v0.5.4 - Direct Steam Catalog Build Fix`
 
-Release notes: see `RELEASE_NOTES_v0.5.4.md`.
+Release notes: `RELEASE_NOTES_v0.5.4.md`
 
-## Push after creating the empty GitHub repository
+Release asset:
 
-```powershell
-git remote add origin https://github.com/YOUR-GITHUB-USER/Forrest-Steam-Server-Manager.git
-git push -u origin main
+```text
+release-assets\Forrest-Steam-Server-Manager-FULL-REINSTALL-Milestone-5-Revision-4-SteamKit-Build-Fix.zip
 ```
 
-## Optional GitHub CLI release
+## Authentication
 
-```powershell
-gh release create v0.5.4 `
-  "Forrest-Steam-Server-Manager-FULL-REINSTALL-Milestone-5-Revision-4-SteamKit-Build-Fix.zip" `
-  --title "Forrest Steam Server Manager v0.5.4 — Direct Steam Catalog Build Fix" `
-  --notes-file ".\RELEASE_NOTES_v0.5.4.md"
-```
+The publisher uses the official GitHub CLI (`gh`). It does not embed GitHub credentials in the repository. When authentication is required, `gh auth login --web` handles the sign-in flow.

@@ -212,6 +212,16 @@ Detailed milestone notes are retained under [`docs/`](docs/). The current build 
 
 See [CHANGELOG.md](CHANGELOG.md) for a concise release history.
 
+## Publish this prepared repository to GitHub
+
+The distributable publishing package includes:
+
+```text
+AUTO-PUBLISH-TO-GITHUB.bat
+```
+
+On Windows, double-click the BAT file from an extracted copy to validate the solution, authenticate through the official GitHub CLI when needed, create/update the public repository, push `main` and `v0.5.4`, and publish the release asset. Publishing defaults are stored in [`PUBLISH-CONFIG.ps1`](PUBLISH-CONFIG.ps1).
+
 ## License
 
 No open-source license has been granted for this project at this time. Unless a license is added later, normal copyright restrictions apply.
