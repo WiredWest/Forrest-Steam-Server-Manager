@@ -1,0 +1,55 @@
+{
+  "profileVersion": 2,
+  "id": "assetto-corsa",
+  "name": "Assetto Corsa Dedicated Server",
+  "description": "Official dedicated server tool for Assetto Corsa.",
+  "category": "Racing",
+  "publisher": "Kunos Simulazioni",
+  "steamAppId": 302550,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Assetto-Corsa",
+  "installNotes": "Configure the server in cfg\\server_cfg.ini and entry_list.ini.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "acServer.exe"
+  },
+  "executableSearchPatterns": [
+    "acServer.exe"
+  ],
+  "launchArguments": [],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "UDP Port",
+      "protocol": "UDP",
+      "defaultValue": 9600
+    },
+    {
+      "key": "query",
+      "name": "HTTP Port",
+      "protocol": "TCP",
+      "defaultValue": 8081
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "cfg/server_cfg.ini",
+      "format": "ini"
+    },
+    {
+      "path": "cfg/entry_list.ini",
+      "format": "ini"
+    }
+  ],
+  "saveDirectories": [],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

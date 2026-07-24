@@ -1,0 +1,53 @@
+{
+  "profileVersion": 2,
+  "id": "enshrouded",
+  "name": "Enshrouded Dedicated Server",
+  "description": "Official dedicated server package for Enshrouded.",
+  "category": "Survival",
+  "publisher": "Keen Games",
+  "steamAppId": 2278520,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Enshrouded",
+  "installNotes": "The server creates enshrouded_server.json on first launch. Set the server name, password, and slots there.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "enshrouded_server.exe"
+  },
+  "executableSearchPatterns": [
+    "enshrouded_server.exe"
+  ],
+  "launchArguments": [],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 15636
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 15637
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "enshrouded_server.json",
+      "format": "json"
+    }
+  ],
+  "saveDirectories": [
+    "savegame"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

@@ -1,0 +1,55 @@
+{
+  "profileVersion": 2,
+  "id": "valheim",
+  "name": "Valheim Dedicated Server",
+  "description": "Official dedicated server package for Valheim.",
+  "category": "Survival",
+  "publisher": "Iron Gate AB",
+  "steamAppId": 896660,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Valheim",
+  "installNotes": "Change the default password before making the server public. Valheim uses a small range of adjacent UDP ports.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "valheim_server.exe"
+  },
+  "executableSearchPatterns": [
+    "valheim_server.exe"
+  ],
+  "launchArguments": [
+    "-nographics",
+    "-batchmode",
+    "-name \"{serverName}\"",
+    "-port {gamePort}",
+    "-world \"Dedicated\"",
+    "-password \"ChangeMe\""
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 2456
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 2457
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [
+    "worlds_local"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

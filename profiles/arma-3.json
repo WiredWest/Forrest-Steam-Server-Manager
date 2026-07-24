@@ -1,0 +1,58 @@
+{
+  "profileVersion": 2,
+  "id": "arma-3",
+  "name": "Arma 3 Server",
+  "description": "Official Arma 3 dedicated server tool.",
+  "category": "Military Simulation",
+  "publisher": "Bohemia Interactive",
+  "steamAppId": 233780,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Arma-3",
+  "installNotes": "Arma typically uses several adjacent UDP ports. Add mods and server-side mods after the base install.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "arma3server_x64.exe"
+  },
+  "executableSearchPatterns": [
+    "arma3server_x64.exe"
+  ],
+  "launchArguments": [
+    "-port={gamePort}",
+    "-config=server.cfg",
+    "-profiles=profiles",
+    "-name=server"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 2302
+    },
+    {
+      "key": "query",
+      "name": "Steam Query Port",
+      "protocol": "UDP",
+      "defaultValue": 2303
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "server.cfg",
+      "format": "text"
+    }
+  ],
+  "saveDirectories": [
+    "profiles"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

@@ -1,0 +1,57 @@
+{
+  "profileVersion": 2,
+  "id": "palworld",
+  "name": "Palworld Dedicated Server",
+  "description": "Official dedicated server package for Palworld.",
+  "category": "Survival",
+  "publisher": "Pocketpair",
+  "steamAppId": 2394010,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Palworld",
+  "installNotes": "PalworldSettings.ini is generated after the first launch. Stop the server before editing its world settings.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "PalServer.exe"
+  },
+  "executableSearchPatterns": [
+    "PalServer.exe"
+  ],
+  "launchArguments": [
+    "-useperfthreads",
+    "-NoAsyncLoadingThread",
+    "-UseMultithreadForDS"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 8211
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "Pal/Saved/Config/WindowsServer/PalWorldSettings.ini",
+      "format": "ini"
+    }
+  ],
+  "saveDirectories": [
+    "Pal/Saved/SaveGames"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

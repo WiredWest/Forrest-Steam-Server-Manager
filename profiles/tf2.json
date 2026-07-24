@@ -1,0 +1,57 @@
+{
+  "profileVersion": 2,
+  "id": "tf2",
+  "name": "Team Fortress 2 Dedicated Server",
+  "description": "Valve Source dedicated server for Team Fortress 2.",
+  "category": "Shooter",
+  "publisher": "Valve",
+  "steamAppId": 232250,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Team-Fortress-2",
+  "installNotes": "Configured with a standard Source server launch line. Server settings are stored in tf/cfg/server.cfg.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "srcds.exe"
+  },
+  "executableSearchPatterns": [
+    "srcds.exe"
+  ],
+  "launchArguments": [
+    "-console",
+    "-game tf",
+    "+map cp_badlands",
+    "+maxplayers 24",
+    "-port {gamePort}"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game / Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "tf/cfg/server.cfg",
+      "format": "source-cfg"
+    }
+  ],
+  "saveDirectories": [],
+  "queryProtocol": "source",
+  "rconProtocol": "source",
+  "stopCommand": "quit"
+}

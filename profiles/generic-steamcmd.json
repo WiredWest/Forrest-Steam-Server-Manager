@@ -1,0 +1,49 @@
+{
+  "profileVersion": 2,
+  "id": "generic-steamcmd",
+  "name": "Custom SteamCMD App ID",
+  "description": "Install any SteamCMD package by entering its App ID and optional executable path.",
+  "category": "Custom",
+  "publisher": "",
+  "steamAppId": 0,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Custom-SteamCMD-Server",
+  "installNotes": "Use this when the package is not listed. Enter the dedicated-server tool App ID; the manager will install it and scan for a likely executable.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": ""
+  },
+  "executableSearchPatterns": [
+    "*server*.exe",
+    "*dedicated*.exe",
+    "*.bat",
+    "*.cmd"
+  ],
+  "launchArguments": [],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27016
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

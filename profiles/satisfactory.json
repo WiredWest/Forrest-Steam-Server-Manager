@@ -1,0 +1,50 @@
+{
+  "profileVersion": 2,
+  "id": "satisfactory",
+  "name": "Satisfactory Dedicated Server",
+  "description": "Official dedicated server package for Satisfactory.",
+  "category": "Factory / Survival",
+  "publisher": "Coffee Stain Studios",
+  "steamAppId": 1690800,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Satisfactory",
+  "installNotes": "Modern Satisfactory servers primarily use UDP port 7777. Server claiming and settings are completed from the game client.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "FactoryServer.exe"
+  },
+  "executableSearchPatterns": [
+    "FactoryServer.exe"
+  ],
+  "launchArguments": [
+    "-unattended"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 7777
+    },
+    {
+      "key": "query",
+      "name": "Reliable Messaging Port",
+      "protocol": "UDP",
+      "defaultValue": 8888
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [
+    "FactoryGame/Saved"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

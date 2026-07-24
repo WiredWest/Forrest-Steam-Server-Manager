@@ -1,0 +1,61 @@
+{
+  "profileVersion": 2,
+  "id": "rust",
+  "name": "Rust Dedicated Server",
+  "description": "Official dedicated server package for Rust.",
+  "category": "Survival",
+  "publisher": "Facepunch Studios",
+  "steamAppId": 258550,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Rust",
+  "installNotes": "The default launch line creates a server identity named forrest. Adjust hostname, identity, world, seed, and RCON settings after installation.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "RustDedicated.exe"
+  },
+  "executableSearchPatterns": [
+    "RustDedicated.exe"
+  ],
+  "launchArguments": [
+    "-batchmode",
+    "-nographics",
+    "+server.port {gamePort}",
+    "+server.queryport {queryPort}",
+    "+server.hostname \"{serverName}\"",
+    "+server.identity \"forrest\""
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 28015
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 28016
+    },
+    {
+      "key": "rcon",
+      "name": "RCON Port",
+      "protocol": "TCP",
+      "defaultValue": 28016
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [
+    "server"
+  ],
+  "queryProtocol": "source",
+  "rconProtocol": "web-rcon",
+  "stopCommand": "quit"
+}

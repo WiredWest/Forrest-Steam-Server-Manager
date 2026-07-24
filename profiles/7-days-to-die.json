@@ -1,0 +1,63 @@
+{
+  "profileVersion": 2,
+  "id": "7-days-to-die",
+  "name": "7 Days to Die Dedicated Server",
+  "description": "Official dedicated server package for 7 Days to Die.",
+  "category": "Survival",
+  "publisher": "The Fun Pimps",
+  "steamAppId": 294420,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "7-Days-to-Die",
+  "installNotes": "Primary gameplay settings are stored in serverconfig.xml.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "7DaysToDieServer.exe"
+  },
+  "executableSearchPatterns": [
+    "7DaysToDieServer.exe"
+  ],
+  "launchArguments": [
+    "-quit",
+    "-batchmode",
+    "-nographics",
+    "-configfile=serverconfig.xml",
+    "-dedicated"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 26900
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 26900
+    },
+    {
+      "key": "web",
+      "name": "Web Control Port",
+      "protocol": "TCP",
+      "defaultValue": 8080
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "serverconfig.xml",
+      "format": "xml"
+    }
+  ],
+  "saveDirectories": [],
+  "queryProtocol": "source",
+  "rconProtocol": "telnet",
+  "stopCommand": "quit"
+}

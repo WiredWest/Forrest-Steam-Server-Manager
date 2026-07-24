@@ -1,0 +1,52 @@
+{
+  "profileVersion": 2,
+  "id": "conan-exiles",
+  "name": "Conan Exiles Dedicated Server",
+  "description": "Official dedicated server package for Conan Exiles.",
+  "category": "Survival",
+  "publisher": "Funcom",
+  "steamAppId": 443030,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Conan-Exiles",
+  "installNotes": "The executable is located under ConanSandbox\\Binaries\\Win64. The server creates its configuration files on first launch.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "ConanSandbox\\Binaries\\Win64\\ConanSandboxServer-Win64-Test.exe"
+  },
+  "executableSearchPatterns": [
+    "ConanSandboxServer-Win64-Test.exe"
+  ],
+  "launchArguments": [
+    "-log",
+    "-Port={gamePort}",
+    "-QueryPort={queryPort}"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 7777
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [
+    "ConanSandbox\\Saved"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

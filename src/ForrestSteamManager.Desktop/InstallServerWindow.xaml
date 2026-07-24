@@ -1,0 +1,403 @@
+<Window x:Class="ForrestSteamManager.Desktop.InstallServerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Install New SteamCMD Server"
+        Icon="Assets/ForrestSteamManager.ico"
+        Width="1020"
+        Height="820"
+        MinWidth="860"
+        MinHeight="660"
+        WindowStartupLocation="CenterOwner"
+        Closing="Window_Closing"
+        Background="{StaticResource AppBackgroundBrush}">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="18" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="18" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="18" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Install a SteamCMD Game Server" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                <TextBlock x:Name="HeaderDescriptionText"
+                           Text="First choose the server package you want SteamCMD to install."
+                           Foreground="{StaticResource MutedTextBrush}"
+                           FontSize="13"
+                           Margin="0,5,0,0" />
+            </StackPanel>
+            <Button x:Name="CancelButton" Grid.Column="1" Content="Cancel" Style="{StaticResource SecondaryButtonStyle}" Click="CancelButton_Click" VerticalAlignment="Center" />
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="Step1Border" Background="#E7F1EE" CornerRadius="7" Padding="12,9">
+                <TextBlock x:Name="Step1Text" Text="1  Choose server package" FontWeight="SemiBold" Foreground="#246653" HorizontalAlignment="Center" />
+            </Border>
+            <Border x:Name="Step2Border" Grid.Column="2" Background="#E8ECEF" CornerRadius="7" Padding="12,9">
+                <TextBlock x:Name="Step2Text" Text="2  Installation options" FontWeight="SemiBold" Foreground="#66727D" HorizontalAlignment="Center" />
+            </Border>
+            <Border x:Name="Step3Border" Grid.Column="4" Background="#E8ECEF" CornerRadius="7" Padding="12,9">
+                <TextBlock x:Name="Step3Text" Text="3  Review and install" FontWeight="SemiBold" Foreground="#66727D" HorizontalAlignment="Center" />
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="4">
+            <Grid x:Name="PackagePage">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.35*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="18">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="12" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="10" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="10" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="12" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Text="Available server packages" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="190" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="PackageSearchTextBox"
+                                     Style="{StaticResource InputStyle}"
+                                     TextChanged="PackageSearchTextBox_TextChanged"
+                                     ToolTip="Search by game name, category, publisher, or App ID" />
+                            <ComboBox x:Name="CategoryComboBox"
+                                      Grid.Column="2"
+                                      Padding="9,7"
+                                      BorderBrush="{StaticResource BorderBrush}"
+                                      SelectionChanged="CategoryComboBox_SelectionChanged" />
+                        </Grid>
+
+                        <Border x:Name="CatalogRefreshPanel"
+                                Grid.Row="4"
+                                Visibility="Collapsed"
+                                Background="#FFF8E8"
+                                BorderBrush="#E9C46A"
+                                BorderThickness="1"
+                                CornerRadius="7"
+                                Padding="11">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock x:Name="CatalogRefreshPhaseText" Text="Refreshing Steam package catalog" FontWeight="SemiBold" Foreground="#6D4C13" />
+                                    <TextBlock x:Name="CatalogRefreshPercentText" Grid.Column="1" Text="0%" FontWeight="SemiBold" Foreground="#6D4C13" />
+                                </Grid>
+                                <TextBlock x:Name="CatalogRefreshStatusText"
+                                           Text="Sorry for the wait. Forrest is reading Steam's dedicated-server package directly and then resolving uncached names in batches. You can keep using this window and install from every package currently shown."
+                                           Foreground="#7B5B22"
+                                           FontSize="11"
+                                           TextWrapping="Wrap"
+                                           Margin="0,4,0,7" />
+                                <ProgressBar x:Name="CatalogRefreshProgressBar" Minimum="0" Maximum="100" Height="7" />
+                            </StackPanel>
+                        </Border>
+
+                        <ListBox x:Name="PackageListBox"
+                                 Grid.Row="6"
+                                 BorderBrush="{StaticResource BorderBrush}"
+                                 BorderThickness="1"
+                                 SelectionChanged="PackageListBox_SelectionChanged"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Padding="12" BorderBrush="#E8ECEF" BorderThickness="0,0,0,1">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" FontSize="14" />
+                                            <TextBlock Margin="0,4,0,0" Foreground="{StaticResource MutedTextBrush}" FontSize="11">
+                                                <Run Text="App ID " /><Run Text="{Binding SteamAppId}" />
+                                                <Run Text="  •  " /><Run Text="{Binding Category}" />
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Description}"
+                                                       Foreground="{StaticResource MutedTextBrush}"
+                                                       FontSize="11"
+                                                       TextWrapping="Wrap"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       MaxHeight="34"
+                                                       Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <Grid Grid.Row="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PackageCountText" Foreground="{StaticResource MutedTextBrush}" FontSize="11" VerticalAlignment="Center" />
+                            <Button x:Name="RefreshCatalogButton" Grid.Column="1" Content="Refresh Steam Catalog in Background" Style="{StaticResource SecondaryButtonStyle}" Click="RefreshCatalogButton_Click" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="22">
+                    <StackPanel>
+                        <TextBlock Text="Selected package" Foreground="{StaticResource MutedTextBrush}" FontWeight="Bold" FontSize="11" />
+                        <TextBlock x:Name="SelectedPackageNameText" Text="Select a package" FontSize="21" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,7,0,0" TextWrapping="Wrap" />
+                        <TextBlock x:Name="SelectedPackageMetaText" Foreground="#2B7A66" FontWeight="SemiBold" FontSize="12" Margin="0,7,0,0" TextWrapping="Wrap" />
+                        <TextBlock x:Name="SelectedPackageDescriptionText" Foreground="{StaticResource MutedTextBrush}" FontSize="13" Margin="0,14,0,0" TextWrapping="Wrap" />
+                        <Border Background="#F3F5F7" CornerRadius="7" Padding="13" Margin="0,18,0,0">
+                            <TextBlock x:Name="SelectedPackageNotesText" Foreground="{StaticResource TextBrush}" FontSize="12" TextWrapping="Wrap" />
+                        </Border>
+                        <Button Content="Use a Custom Steam App ID" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Left" Margin="0,22,0,0" Click="CustomAppIdButton_Click" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <ScrollViewer x:Name="OptionsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="22">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="18" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="18" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.ColumnSpan="3" Background="#F3F5F7" CornerRadius="7" Padding="14">
+                            <StackPanel>
+                                <TextBlock x:Name="OptionsPackageNameText" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                <TextBlock x:Name="OptionsPackageInfoText" Foreground="{StaticResource MutedTextBrush}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Grid.Row="2" Grid.Column="0">
+                            <TextBlock Text="Server name" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                            <TextBox x:Name="ServerNameTextBox" Style="{StaticResource InputStyle}" Margin="0,6,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="2">
+                            <TextBlock Text="Steam App ID" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                            <TextBox x:Name="AppIdTextBox" Style="{StaticResource InputStyle}" Margin="0,6,0,0" />
+                            <TextBlock x:Name="AppIdHelpText"
+                                       Text="Automatically selected from the game profile."
+                                       Foreground="{StaticResource MutedTextBrush}"
+                                       FontSize="11"
+                                       Margin="0,4,0,0"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="4" Grid.ColumnSpan="3">
+                            <TextBlock Text="Installation folder" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="InstallDirectoryTextBox" Style="{StaticResource InputStyle}" />
+                                <Button Grid.Column="2" Content="Browse…" Style="{StaticResource SecondaryButtonStyle}" Click="BrowseInstallDirectoryButton_Click" />
+                            </Grid>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="6" Grid.Column="0">
+                            <TextBlock Text="SteamCMD login" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                            <ComboBox x:Name="LoginModeComboBox" Margin="0,6,0,0" Padding="9,7" BorderBrush="{StaticResource BorderBrush}" SelectionChanged="LoginModeComboBox_SelectionChanged">
+                                <ComboBoxItem Content="Anonymous" Tag="anonymous" />
+                                <ComboBoxItem Content="Steam account" Tag="account" />
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Row="6" Grid.Column="2">
+                            <TextBlock Text="Branch" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                            <ComboBox x:Name="BranchComboBox" IsEditable="True" Margin="0,6,0,0" Padding="9,7" BorderBrush="{StaticResource BorderBrush}" />
+                        </StackPanel>
+
+                        <Grid x:Name="AccountCredentialsPanel" Grid.Row="8" Grid.ColumnSpan="3" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="18" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Steam username" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                <TextBox x:Name="SteamUsernameTextBox" Style="{StaticResource InputStyle}" Margin="0,6,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Steam password" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                <PasswordBox x:Name="SteamPasswordBox" Padding="10,8" Margin="0,6,0,0" BorderBrush="{StaticResource BorderBrush}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="10" Grid.ColumnSpan="3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="18" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Server executable" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                <TextBox x:Name="ExecutableTextBox" Style="{StaticResource InputStyle}" Margin="0,6,0,0" />
+                                <TextBlock Text="Leave blank to scan for a likely executable after installation." Foreground="{StaticResource MutedTextBrush}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Beta branch password" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                <PasswordBox x:Name="BetaPasswordBox" Padding="10,8" Margin="0,6,0,0" BorderBrush="{StaticResource BorderBrush}" />
+                                <TextBlock Text="Only needed for password-protected beta branches." Foreground="{StaticResource MutedTextBrush}" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Grid.Row="12" Grid.ColumnSpan="3">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition Width="14" />
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition Width="18" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Game port" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                <TextBox x:Name="GamePortTextBox" Style="{StaticResource InputStyle}" Margin="0,6,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Query port" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                <TextBox x:Name="QueryPortTextBox" Style="{StaticResource InputStyle}" Margin="0,6,0,0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Text="Launch arguments" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                <TextBox x:Name="LaunchArgumentsTextBox" Style="{StaticResource InputStyle}" Margin="0,6,0,0" Height="62" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+                                <TextBlock x:Name="AdditionalPortsText"
+                                           Foreground="{StaticResource MutedTextBrush}"
+                                           FontSize="11"
+                                           Margin="0,5,0,0"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Grid.Row="14" Grid.ColumnSpan="3" Background="#F3F7F6" CornerRadius="7" Padding="12" Margin="0,14,0,0">
+                            <TextBlock x:Name="PortReuseInfoText"
+                                       Text="Default ports are filled automatically. Multiple installed servers may reuse the same ports, but servers sharing an IP address and port cannot run at the same time."
+                                       Foreground="#315E53"
+                                       FontSize="11"
+                                       TextWrapping="Wrap" />
+                        </Border>
+                    </Grid>
+                </Border>
+            </ScrollViewer>
+
+            <ScrollViewer x:Name="ReviewPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="24">
+                    <StackPanel>
+                        <TextBlock Text="Ready to install" FontSize="21" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                        <TextBlock Text="Review the package and settings below. SteamCMD will be downloaded automatically if it is not already installed."
+                                   Foreground="{StaticResource MutedTextBrush}" FontSize="13" Margin="0,6,0,0" TextWrapping="Wrap" />
+                        <Border Background="#F3F5F7" CornerRadius="8" Padding="18" Margin="0,20,0,0">
+                            <TextBlock x:Name="ReviewText" FontFamily="Consolas" FontSize="13" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" />
+                        </Border>
+                        <StackPanel Margin="0,20,0,0">
+                            <CheckBox x:Name="ValidateFilesCheckBox" Content="Validate all downloaded server files" IsChecked="True" />
+                            <CheckBox x:Name="StartAfterInstallCheckBox" Content="Start the server after installation when an executable is detected" IsChecked="True" Margin="0,10,0,0" />
+                            <CheckBox x:Name="RestartOnCrashCheckBox" Content="Automatically restart after an unexpected crash" IsChecked="True" Margin="0,10,0,0" />
+                            <CheckBox x:Name="AutoStartCheckBox" Content="Start automatically when the manager service starts" Margin="0,10,0,0" />
+                        </StackPanel>
+                        <Border x:Name="InstallProgressPanel" Visibility="Collapsed" Background="#F3F7F6" BorderBrush="#BFD8D0" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,22,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="8" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="12" />
+                                    <RowDefinition Height="220" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock x:Name="InstallPhaseText" Text="Preparing installation" FontWeight="SemiBold" Foreground="#315E53" />
+                                        <TextBlock x:Name="InstallStatusText" Text="Starting the SteamCMD installation job…" Foreground="#476E64" FontSize="11" Margin="0,4,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <TextBlock x:Name="InstallPercentText" Grid.Column="1" Text="Estimated 0%" FontSize="18" FontWeight="SemiBold" Foreground="#246653" VerticalAlignment="Center" Margin="16,0,0,0" />
+                                </Grid>
+                                <ProgressBar x:Name="InstallProgressBar" Grid.Row="2" Minimum="0" Maximum="100" Value="0" Height="10" />
+                                <TextBlock Grid.Row="4" Text="Verbose SteamCMD installation output" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                                <TextBox x:Name="InstallOutputTextBox"
+                                         Grid.Row="6"
+                                         IsReadOnly="True"
+                                         AcceptsReturn="True"
+                                         TextWrapping="NoWrap"
+                                         FontFamily="Consolas"
+                                         FontSize="11"
+                                         Background="#101A22"
+                                         Foreground="#DCE9E5"
+                                         BorderThickness="0"
+                                         Padding="10"
+                                         VerticalScrollBarVisibility="Auto"
+                                         HorizontalScrollBarVisibility="Auto" />
+                                <TextBlock Grid.Row="8"
+                                           Text="The installation runs in the background service. This window may be closed without stopping the download."
+                                           Foreground="#476E64"
+                                           FontSize="11"
+                                           TextWrapping="Wrap" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+        </Grid>
+
+        <Grid Grid.Row="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="ValidationText" Foreground="#A43434" VerticalAlignment="Center" TextWrapping="Wrap" />
+            <Button x:Name="BackButton" Grid.Column="1" Content="Back" Style="{StaticResource SecondaryButtonStyle}" Click="BackButton_Click" Visibility="Collapsed" />
+            <Button x:Name="NextButton" Grid.Column="3" Content="Next: Installation Options" Style="{StaticResource PrimaryButtonStyle}" Click="NextButton_Click" />
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,52 @@
+{
+  "profileVersion": 2,
+  "id": "unturned",
+  "name": "Unturned Dedicated Server",
+  "description": "Official dedicated server package for Unturned.",
+  "category": "Survival",
+  "publisher": "Smartly Dressed Games",
+  "steamAppId": 1110390,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Unturned",
+  "installNotes": "The +secureserver argument names the server instance folder. Change Forrest to create a different instance.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "Unturned.exe"
+  },
+  "executableSearchPatterns": [
+    "Unturned.exe"
+  ],
+  "launchArguments": [
+    "-batchmode",
+    "-nographics",
+    "+secureserver/Forrest"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27016
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [
+    "Servers"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

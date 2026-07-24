@@ -1,0 +1,22 @@
+bin/
+obj/
+.vs/
+.idea/
+release/
+*.user
+*.suo
+*.db
+*.log
+
+# Local runtime / package data
+SteamCMD/
+CatalogSteamCMD/
+*.zip
+*.7z
+*.nupkg
+*.pdb
+
+# OS/editor clutter
+Thumbs.db
+Desktop.ini
+.DS_Store

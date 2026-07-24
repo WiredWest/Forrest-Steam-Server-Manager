@@ -1,0 +1,62 @@
+{
+  "profileVersion": 2,
+  "id": "v-rising",
+  "name": "V Rising Dedicated Server",
+  "description": "Official dedicated server package for V Rising.",
+  "category": "Survival",
+  "publisher": "Stunlock Studios",
+  "steamAppId": 1829350,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "V-Rising",
+  "installNotes": "ServerHostSettings.json and ServerGameSettings.json provide the detailed world configuration.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "VRisingServer.exe"
+  },
+  "executableSearchPatterns": [
+    "VRisingServer.exe"
+  ],
+  "launchArguments": [
+    "-persistentDataPath .\\save-data",
+    "-serverName \"V Rising Server\"",
+    "-saveName \"world1\"",
+    "-logFile .\\logs\\VRisingServer.log"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 9876
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 9877
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "VRisingServer_Data/StreamingAssets/Settings/ServerHostSettings.json",
+      "format": "json"
+    },
+    {
+      "path": "VRisingServer_Data/StreamingAssets/Settings/ServerGameSettings.json",
+      "format": "json"
+    }
+  ],
+  "saveDirectories": [
+    "save-data"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

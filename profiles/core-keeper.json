@@ -1,0 +1,48 @@
+{
+  "profileVersion": 2,
+  "id": "core-keeper",
+  "name": "Core Keeper Dedicated Server",
+  "description": "Official dedicated server package for Core Keeper.",
+  "category": "Survival",
+  "publisher": "Pugstorm",
+  "steamAppId": 1963720,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Core-Keeper",
+  "installNotes": "The included launch script sets up the required runtime environment. The manager supports launching BAT and CMD server scripts.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "Launch.bat"
+  },
+  "executableSearchPatterns": [
+    "Launch.bat",
+    "CoreKeeperServer.exe",
+    "CoreKeeperServer"
+  ],
+  "launchArguments": [],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27016
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

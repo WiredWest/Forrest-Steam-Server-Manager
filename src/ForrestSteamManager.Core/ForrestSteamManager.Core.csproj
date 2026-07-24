@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ForrestSteamManager.Core</AssemblyName>
+    <RootNamespace>ForrestSteamManager.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

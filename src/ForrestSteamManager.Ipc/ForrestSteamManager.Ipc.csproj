@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ForrestSteamManager.Ipc</AssemblyName>
+    <RootNamespace>ForrestSteamManager.Ipc</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ForrestSteamManager.Core\ForrestSteamManager.Core.csproj" />
+  </ItemGroup>
+</Project>

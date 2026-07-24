@@ -1,0 +1,49 @@
+{
+  "profileVersion": 2,
+  "id": "project-zomboid",
+  "name": "Project Zomboid Dedicated Server",
+  "description": "Official Project Zomboid server package.",
+  "category": "Survival",
+  "publisher": "The Indie Stone",
+  "steamAppId": 380870,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Project-Zomboid",
+  "installNotes": "The manager can launch the included StartServer64.bat script. World and server INI files are generated on first run.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "StartServer64.bat"
+  },
+  "executableSearchPatterns": [
+    "StartServer64.bat",
+    "ProjectZomboid64.exe"
+  ],
+  "launchArguments": [],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 16261
+    },
+    {
+      "key": "query",
+      "name": "Steam Query Port",
+      "protocol": "UDP",
+      "defaultValue": 16262
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [
+    "Zomboid"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

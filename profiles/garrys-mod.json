@@ -1,0 +1,57 @@
+{
+  "profileVersion": 2,
+  "id": "garrys-mod",
+  "name": "Garry's Mod Dedicated Server",
+  "description": "Source dedicated server package for Garry's Mod.",
+  "category": "Sandbox",
+  "publisher": "Facepunch Studios",
+  "steamAppId": 4020,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Garrys-Mod",
+  "installNotes": "Workshop collections and game modes can be added to the launch arguments after installation.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "srcds.exe"
+  },
+  "executableSearchPatterns": [
+    "srcds.exe"
+  ],
+  "launchArguments": [
+    "-console",
+    "-game garrysmod",
+    "+map gm_construct",
+    "+maxplayers 16",
+    "-port {gamePort}"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game / Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "garrysmod/cfg/server.cfg",
+      "format": "source-cfg"
+    }
+  ],
+  "saveDirectories": [],
+  "queryProtocol": "source",
+  "rconProtocol": "source",
+  "stopCommand": "quit"
+}

@@ -1,0 +1,60 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.0.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ForrestSteamManager.Core", "src\ForrestSteamManager.Core\ForrestSteamManager.Core.csproj", "{89FD4660-D30B-46BF-960D-D5F79BDC8731}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ForrestSteamManager.Profiles", "src\ForrestSteamManager.Profiles\ForrestSteamManager.Profiles.csproj", "{85357A71-F520-4F50-B780-8EB5C585C6B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ForrestSteamManager.SteamCmd", "src\ForrestSteamManager.SteamCmd\ForrestSteamManager.SteamCmd.csproj", "{348B0E4D-E88D-49A8-A14A-5CA77F77DAF5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ForrestSteamManager.Ipc", "src\ForrestSteamManager.Ipc\ForrestSteamManager.Ipc.csproj", "{8DF78CC2-E49F-4E3B-B58C-95AC604C59C5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ForrestSteamManager.Storage", "src\ForrestSteamManager.Storage\ForrestSteamManager.Storage.csproj", "{B13D9EC2-F665-4010-95BB-7BAFB1758E96}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ForrestSteamManager.Service", "src\ForrestSteamManager.Service\ForrestSteamManager.Service.csproj", "{52385124-C85A-4364-913C-B41B4C9C9697}"
+EndProject
+Project("{60DC8134-EBA5-43B8-BCC9-BB4BC16C2548}") = "ForrestSteamManager.Desktop", "src\ForrestSteamManager.Desktop\ForrestSteamManager.Desktop.csproj", "{D1C9EB03-295F-4C35-96DA-5DD8148C62AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ForrestSteamManager.Updater", "src\ForrestSteamManager.Updater\ForrestSteamManager.Updater.csproj", "{5E5FDFA3-CF97-4CD4-9189-3D52C50E938E}"
+EndProject
+Global
+  GlobalSection(SolutionConfigurationPlatforms) = preSolution
+    Debug|Any CPU = Debug|Any CPU
+    Release|Any CPU = Release|Any CPU
+  EndGlobalSection
+  GlobalSection(ProjectConfigurationPlatforms) = postSolution
+    {89FD4660-D30B-46BF-960D-D5F79BDC8731}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {89FD4660-D30B-46BF-960D-D5F79BDC8731}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {89FD4660-D30B-46BF-960D-D5F79BDC8731}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {89FD4660-D30B-46BF-960D-D5F79BDC8731}.Release|Any CPU.Build.0 = Release|Any CPU
+    {85357A71-F520-4F50-B780-8EB5C585C6B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {85357A71-F520-4F50-B780-8EB5C585C6B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {85357A71-F520-4F50-B780-8EB5C585C6B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {85357A71-F520-4F50-B780-8EB5C585C6B0}.Release|Any CPU.Build.0 = Release|Any CPU
+    {348B0E4D-E88D-49A8-A14A-5CA77F77DAF5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {348B0E4D-E88D-49A8-A14A-5CA77F77DAF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {348B0E4D-E88D-49A8-A14A-5CA77F77DAF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {348B0E4D-E88D-49A8-A14A-5CA77F77DAF5}.Release|Any CPU.Build.0 = Release|Any CPU
+    {8DF78CC2-E49F-4E3B-B58C-95AC604C59C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {8DF78CC2-E49F-4E3B-B58C-95AC604C59C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {8DF78CC2-E49F-4E3B-B58C-95AC604C59C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {8DF78CC2-E49F-4E3B-B58C-95AC604C59C5}.Release|Any CPU.Build.0 = Release|Any CPU
+    {B13D9EC2-F665-4010-95BB-7BAFB1758E96}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {B13D9EC2-F665-4010-95BB-7BAFB1758E96}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {B13D9EC2-F665-4010-95BB-7BAFB1758E96}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {B13D9EC2-F665-4010-95BB-7BAFB1758E96}.Release|Any CPU.Build.0 = Release|Any CPU
+    {52385124-C85A-4364-913C-B41B4C9C9697}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {52385124-C85A-4364-913C-B41B4C9C9697}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {52385124-C85A-4364-913C-B41B4C9C9697}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {52385124-C85A-4364-913C-B41B4C9C9697}.Release|Any CPU.Build.0 = Release|Any CPU
+    {D1C9EB03-295F-4C35-96DA-5DD8148C62AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {D1C9EB03-295F-4C35-96DA-5DD8148C62AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {D1C9EB03-295F-4C35-96DA-5DD8148C62AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {D1C9EB03-295F-4C35-96DA-5DD8148C62AF}.Release|Any CPU.Build.0 = Release|Any CPU
+    {5E5FDFA3-CF97-4CD4-9189-3D52C50E938E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {5E5FDFA3-CF97-4CD4-9189-3D52C50E938E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {5E5FDFA3-CF97-4CD4-9189-3D52C50E938E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {5E5FDFA3-CF97-4CD4-9189-3D52C50E938E}.Release|Any CPU.Build.0 = Release|Any CPU
+  EndGlobalSection
+EndGlobal

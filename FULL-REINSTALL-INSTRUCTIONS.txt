@@ -1,0 +1,11 @@
+FORREST STEAM SERVER MANAGER 0.5.4 - FULL REINSTALL
+
+1. Close Forrest Steam Server Manager.
+2. Extract this ZIP into a new local folder.
+3. Open the Forrest-Steam-Server-Manager folder.
+4. Right-click FULL-REINSTALL.bat and choose Run as administrator.
+5. Approve the Windows administrator prompt.
+
+The reinstall stops the old service and any stalled SteamCMD child process owned by Forrest, rebuilds the application, republishes it, installs the corrected service and desktop application, recreates shortcuts, and launches the manager.
+
+After installation, start a catalog refresh or server install. Catalog refresh now connects directly to Steam, publishes App IDs first, and fills names in batches while the current list remains usable. SteamCMD installation percentages, elapsed time, last output, and install-folder growth continue to appear live.

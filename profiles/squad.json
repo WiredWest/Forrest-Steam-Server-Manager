@@ -1,0 +1,57 @@
+{
+  "profileVersion": 2,
+  "id": "squad",
+  "name": "Squad Dedicated Server",
+  "description": "Official dedicated server package for Squad.",
+  "category": "Military Simulation",
+  "publisher": "Offworld Industries",
+  "steamAppId": 403240,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Squad",
+  "installNotes": "Squad uses several configuration files beneath SquadGame\\ServerConfig.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "SquadGame\\Binaries\\Win64\\SquadGameServer.exe"
+  },
+  "executableSearchPatterns": [
+    "SquadGameServer.exe"
+  ],
+  "launchArguments": [
+    "Port={gamePort}",
+    "QueryPort={queryPort}",
+    "FIXEDMAXPLAYERS=80",
+    "RANDOM=NONE"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 7787
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27165
+    },
+    {
+      "key": "rcon",
+      "name": "RCON Port",
+      "protocol": "TCP",
+      "defaultValue": 21114
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

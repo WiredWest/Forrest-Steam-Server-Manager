@@ -1,0 +1,51 @@
+{
+  "profileVersion": 2,
+  "id": "dont-starve-together",
+  "name": "Don't Starve Together Dedicated Server",
+  "description": "Official dedicated server package for Don't Starve Together.",
+  "category": "Survival",
+  "publisher": "Klei Entertainment",
+  "steamAppId": 343050,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Dont-Starve-Together",
+  "installNotes": "DST requires a cluster token and cluster configuration in the user data directory before players can connect.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "bin64\\dontstarve_dedicated_server_nullrenderer_x64.exe"
+  },
+  "executableSearchPatterns": [
+    "dontstarve_dedicated_server_nullrenderer_x64.exe",
+    "dontstarve_dedicated_server_nullrenderer.exe"
+  ],
+  "launchArguments": [
+    "-console",
+    "-cluster MyDediServer",
+    "-shard Master"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 10999
+    },
+    {
+      "key": "query",
+      "name": "Steam Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27016
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

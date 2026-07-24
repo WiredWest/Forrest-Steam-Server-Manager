@@ -1,0 +1,56 @@
+{
+  "profileVersion": 2,
+  "id": "left-4-dead-2",
+  "name": "Left 4 Dead 2 Dedicated Server",
+  "description": "Source dedicated server package for Left 4 Dead 2.",
+  "category": "Shooter",
+  "publisher": "Valve",
+  "steamAppId": 222860,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Left-4-Dead-2",
+  "installNotes": "Uses the standard Source server console, configuration, and query systems.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "srcds.exe"
+  },
+  "executableSearchPatterns": [
+    "srcds.exe"
+  ],
+  "launchArguments": [
+    "-console",
+    "-game left4dead2",
+    "+map c1m1_hotel",
+    "-port {gamePort}"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game / Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "left4dead2/cfg/server.cfg",
+      "format": "source-cfg"
+    }
+  ],
+  "saveDirectories": [],
+  "queryProtocol": "source",
+  "rconProtocol": "source",
+  "stopCommand": "quit"
+}

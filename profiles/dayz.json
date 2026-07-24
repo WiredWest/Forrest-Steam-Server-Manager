@@ -1,0 +1,62 @@
+{
+  "profileVersion": 2,
+  "id": "dayz",
+  "name": "DayZ Server",
+  "description": "Official DayZ dedicated server tool.",
+  "category": "Survival",
+  "publisher": "Bohemia Interactive",
+  "steamAppId": 223350,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "DayZ",
+  "installNotes": "Configure gameplay and mission settings in serverDZ.cfg and the mission directory.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "DayZServer_x64.exe"
+  },
+  "executableSearchPatterns": [
+    "DayZServer_x64.exe"
+  ],
+  "launchArguments": [
+    "-config=serverDZ.cfg",
+    "-port={gamePort}",
+    "-profiles=profiles",
+    "-dologs",
+    "-adminlog",
+    "-netlog",
+    "-freezecheck"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 2302
+    },
+    {
+      "key": "query",
+      "name": "Steam Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27016
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "serverDZ.cfg",
+      "format": "text"
+    }
+  ],
+  "saveDirectories": [
+    "profiles",
+    "mpmissions"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

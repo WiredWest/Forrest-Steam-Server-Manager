@@ -1,0 +1,54 @@
+{
+  "profileVersion": 2,
+  "id": "cs2",
+  "name": "Counter-Strike 2 Dedicated Server",
+  "description": "Dedicated Counter-Strike 2 server installed from the Counter-Strike 2 Steam application.",
+  "category": "Shooter",
+  "publisher": "Valve",
+  "steamAppId": 730,
+  "loginMode": "anonymous",
+  "featured": true,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Counter-Strike-2",
+  "installNotes": "CS2 uses App ID 730. The server executable is under game\\bin\\win64 after installation.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "game\\bin\\win64\\cs2.exe"
+  },
+  "executableSearchPatterns": [
+    "cs2.exe"
+  ],
+  "launchArguments": [
+    "-dedicated",
+    "-console",
+    "-usercon",
+    "+game_type 0",
+    "+game_mode 1",
+    "+map de_dust2",
+    "-port {gamePort}"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 27015
+    }
+  ],
+  "configurationFiles": [],
+  "saveDirectories": [],
+  "queryProtocol": "source",
+  "rconProtocol": "source",
+  "stopCommand": "quit"
+}

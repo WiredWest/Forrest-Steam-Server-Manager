@@ -1,0 +1,57 @@
+{
+  "profileVersion": 2,
+  "id": "empyrion",
+  "name": "Empyrion - Galactic Survival Dedicated Server",
+  "description": "Official dedicated server package for Empyrion.",
+  "category": "Survival",
+  "publisher": "Eleon Game Studios",
+  "steamAppId": 530870,
+  "loginMode": "anonymous",
+  "featured": false,
+  "curated": true,
+  "supportsWindows": true,
+  "supportsLinux": false,
+  "installFolderName": "Empyrion",
+  "installNotes": "Review dedicated.yaml before the first public launch.",
+  "catalogSource": "bundled",
+  "executables": {
+    "windows": "DedicatedServer\\EmpyrionDedicated.exe"
+  },
+  "executableSearchPatterns": [
+    "EmpyrionDedicated.exe"
+  ],
+  "launchArguments": [
+    "-batchmode",
+    "-nographics",
+    "-logFile Logs/server.log"
+  ],
+  "suggestedBranches": [
+    "public"
+  ],
+  "ports": [
+    {
+      "key": "game",
+      "name": "Game Port",
+      "protocol": "UDP",
+      "defaultValue": 30000
+    },
+    {
+      "key": "query",
+      "name": "Query Port",
+      "protocol": "UDP",
+      "defaultValue": 30004
+    }
+  ],
+  "configurationFiles": [
+    {
+      "path": "dedicated.yaml",
+      "format": "yaml"
+    }
+  ],
+  "saveDirectories": [
+    "Saves"
+  ],
+  "queryProtocol": "none",
+  "rconProtocol": "none",
+  "stopCommand": "quit"
+}

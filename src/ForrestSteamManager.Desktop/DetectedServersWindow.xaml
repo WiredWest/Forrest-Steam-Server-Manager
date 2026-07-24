@@ -1,0 +1,80 @@
+<Window x:Class="ForrestSteamManager.Desktop.DetectedServersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Detected Game Servers"
+        Icon="Assets/ForrestSteamManager.ico"
+        Width="1040"
+        Height="670"
+        MinWidth="860"
+        MinHeight="560"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AppBackgroundBrush}">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="16" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="14" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Existing Game Servers Found" FontSize="25" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+            <TextBlock Text="The manager searched Steam libraries and common dedicated-server folders. Select the installations to import. Nothing will be moved or reinstalled."
+                       Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" FontSize="13" Margin="0,6,0,0" />
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="10">
+                <DataGrid x:Name="ServersDataGrid"
+                          ItemsSource="{Binding Choices}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          SelectionMode="Single"
+                          SelectionChanged="ServersDataGrid_SelectionChanged"
+                          BorderThickness="0"
+                          Background="Transparent">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Header="Import" Binding="{Binding IsSelected, Mode=TwoWay}" Width="65" />
+                        <DataGridTextColumn Header="Server" Binding="{Binding Detection.DisplayName}" Width="180" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Profile" Binding="{Binding ProfileName}" Width="190" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Confidence" Binding="{Binding ConfidenceText}" Width="90" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Installation folder" Binding="{Binding Detection.InstallDirectory}" Width="*" IsReadOnly="True" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <Border Grid.Column="2" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="20">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Detection Details" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                        <TextBlock x:Name="SelectedNameText" Text="Select a detected server" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" Margin="0,17,0,0" />
+                        <TextBlock x:Name="SelectedDetailsText" Text="Details about its executable, configuration, maps, saves, and detection source will appear here."
+                                   Foreground="{StaticResource MutedTextBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0" />
+                        <Border Background="#FFF4D8" CornerRadius="7" Padding="11" Margin="0,18,0,0">
+                            <TextBlock x:Name="ReviewWarningText" Text="Items marked for review will be imported, but the manager will ask you to confirm or correct uncertain paths before starting them."
+                                       Foreground="#6D5524" FontSize="12" TextWrapping="Wrap" />
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="4">
+            <TextBlock x:Name="SummaryText" VerticalAlignment="Center" Foreground="{StaticResource MutedTextBrush}" FontSize="12" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Style="{StaticResource SecondaryButtonStyle}" Click="CancelButton_Click" />
+                <Button Content="Import Selected Servers" Style="{StaticResource PrimaryButtonStyle}" Margin="10,0,0,0" Click="ImportButton_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
